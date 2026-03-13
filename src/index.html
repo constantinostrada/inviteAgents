@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InviteTest - A modern invitation testing application">
+    <meta name="keywords" content="invitation, test, event, RSVP">
+    <meta name="author" content="InviteTest Team">
+    
+    <title>InviteTest</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header" role="banner">
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <div class="nav-container">
+                    <div class="nav-brand">
+                        <h1 class="logo">InviteTest</h1>
+                    </div>
+                    <ul class="nav-menu" role="menubar">
+                        <li role="none">
+                            <a href="#home" class="nav-link" role="menuitem" aria-current="page">Home</a>
+                        </li>
+                        <li role="none">
+                            <a href="#features" class="nav-link" role="menuitem">Features</a>
+                        </li>
+                        <li role="none">
+                            <a href="#about" class="nav-link" role="menuitem">About</a>
+                        </li>
+                        <li role="none">
+                            <a href="#contact" class="nav-link" role="menuitem">Contact</a>
+                        </li>
+                    </ul>
+                    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main role="main">
+            <!-- Hero Section -->
+            <section id="home" class="hero" aria-label="Hero section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Welcome to InviteTest</h1>
+                        <p class="hero-subtitle">
+                            Test and manage your invitations with ease. 
+                            Create, send, and track responses all in one place.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary" id="get-started-btn">
+                                Get Started
+                            </button>
+                            <button class="btn btn-secondary" id="learn-more-btn">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="features" aria-label="Features section">
+                <div class="container">
+                    <h2 class="section-title">Key Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">📧</div>
+                            <h3 class="feature-title">Easy Invitation Creation</h3>
+                            <p class="feature-description">
+                                Create beautiful invitations with our intuitive design tools.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">📊</div>
+                            <h3 class="feature-title">Response Tracking</h3>
+                            <p class="feature-description">
+                                Monitor RSVPs and manage guest lists in real-time.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon" aria-hidden="true">🎨</div>
+                            <h3 class="feature-title">Customizable Templates</h3>
+                            <p class="feature-description">
+                                Choose from a variety of templates or create your own.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo Form Section -->
+            <section id="demo" class="demo" aria-label="Demo form section">
+                <div class="container">
+                    <h2 class="section-title">Try It Out</h2>
+                    <form class="demo-form" id="invite-form" novalidate>
+                        <div class="form-group">
+                            <label for="event-name" class="form-label">Event Name</label>
+                            <input 
+                                type="text" 
+                                id="event-name" 
+                                name="eventName" 
+                                class="form-input"
+                                placeholder="Enter event name"
+                                required
+                                aria-describedby="event-name-error"
+                            >
+                            <div class="form-error" id="event-name-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-date" class="form-label">Event Date</label>
+                            <input 
+                                type="date" 
+                                id="event-date" 
+                                name="eventDate" 
+                                class="form-input"
+                                required
+                                aria-describedby="event-date-error"
+                            >
+                            <div class="form-error" id="event-date-error" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guest-email" class="form-label">Guest Email</label>
+                            <input 
+                                type="email" 
+                                id="guest-email" 
+                                name="guestEmail" 
+                                class="form-input"
+                                placeholder="Enter guest email"
+                                required
+                                aria-describedby="guest-email-error"
+                            >
+                            <div class="form-error" id="guest-email-error" role="alert"></div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full-width">
+                            Send Test Invitation
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer" role="contentinfo">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3 class="footer-title">InviteTest</h3>
+                        <p class="footer-text">
+                            Making invitation management simple and effective.
+                        </p>
+                    </div>
+                    <div class="footer-section">
+                        <h4 class="footer-subtitle">Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#home" class="footer-link">Home</a></li>
+                            <li><a href="#features" class="footer-link">Features</a></li>
+                            <li><a href="#about" class="footer-link">About</a></li>
+                            <li><a href="#contact" class="footer-link">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p class="copyright">
+                        &copy; 2024 InviteTest. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loading" class="loading" aria-hidden="true">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
