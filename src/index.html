@@ -7,7 +7,7 @@
     <meta name="keywords" content="invitation, test, event, RSVP">
     <meta name="author" content="InviteTest Team">
     
-    <title>InviteTest</title>
+    <title>CV Generator</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
@@ -40,6 +40,9 @@
                         </li>
                         <li role="none">
                             <a href="#contact" class="nav-link" role="menuitem">Contact</a>
+                        </li>
+                        <li role="none">
+                            <a href="#cv-generator" class="nav-link" role="menuitem">CV Generator</a>
                         </li>
                     </ul>
                     <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -154,6 +157,144 @@
                             Send Test Invitation
                         </button>
                     </form>
+                </div>
+            </section>
+            <!-- CV Generator Section -->
+            <section id="cv-generator" class="cv-generator" aria-label="CV Generator section">
+                <div class="container">
+                    <h2 class="section-title">CV Generator</h2>
+                    <p class="cv-generator__subtitle">
+                        Fill in your details and click <strong>Generate CV</strong> to preview your
+                        professional profile instantly.
+                    </p>
+
+                    <form
+                        class="cv-form"
+                        id="cv-form"
+                        novalidate
+                        aria-label="CV information form"
+                    >
+                        <div class="cv-form__grid">
+                            <!-- Full Name -->
+                            <div class="form-group form-group--full">
+                                <label for="cv-full-name" class="form-label">
+                                    Full Name <span aria-hidden="true">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="cv-full-name"
+                                    name="fullName"
+                                    class="form-input"
+                                    placeholder="e.g. Jane Doe"
+                                    required
+                                    autocomplete="name"
+                                    aria-required="true"
+                                    aria-describedby="cv-full-name-error"
+                                >
+                                <div class="form-error" id="cv-full-name-error" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="cv-email" class="form-label">
+                                    Email <span aria-hidden="true">*</span>
+                                </label>
+                                <input
+                                    type="email"
+                                    id="cv-email"
+                                    name="email"
+                                    class="form-input"
+                                    placeholder="jane@example.com"
+                                    required
+                                    autocomplete="email"
+                                    aria-required="true"
+                                    aria-describedby="cv-email-error"
+                                >
+                                <div class="form-error" id="cv-email-error" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label for="cv-phone" class="form-label">
+                                    Phone <span aria-hidden="true">*</span>
+                                </label>
+                                <input
+                                    type="tel"
+                                    id="cv-phone"
+                                    name="phone"
+                                    class="form-input"
+                                    placeholder="+1 555 000 0000"
+                                    required
+                                    autocomplete="tel"
+                                    aria-required="true"
+                                    aria-describedby="cv-phone-error"
+                                >
+                                <div class="form-error" id="cv-phone-error" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <!-- LinkedIn -->
+                            <div class="form-group">
+                                <label for="cv-linkedin" class="form-label">LinkedIn</label>
+                                <input
+                                    type="url"
+                                    id="cv-linkedin"
+                                    name="linkedin"
+                                    class="form-input"
+                                    placeholder="https://linkedin.com/in/janedoe"
+                                    autocomplete="url"
+                                    aria-describedby="cv-linkedin-hint"
+                                >
+                                <p class="cv-form__hint" id="cv-linkedin-hint">Optional</p>
+                            </div>
+
+                            <!-- GitHub -->
+                            <div class="form-group">
+                                <label for="cv-github" class="form-label">GitHub</label>
+                                <input
+                                    type="url"
+                                    id="cv-github"
+                                    name="github"
+                                    class="form-input"
+                                    placeholder="https://github.com/janedoe"
+                                    autocomplete="url"
+                                    aria-describedby="cv-github-hint"
+                                >
+                                <p class="cv-form__hint" id="cv-github-hint">Optional</p>
+                            </div>
+
+                            <!-- Skills -->
+                            <div class="form-group form-group--full">
+                                <label for="cv-skills" class="form-label">Skills</label>
+                                <textarea
+                                    id="cv-skills"
+                                    name="skills"
+                                    class="form-input"
+                                    rows="3"
+                                    placeholder="JavaScript, React, Node.js, CSS, Git..."
+                                    aria-describedby="cv-skills-hint"
+                                ></textarea>
+                                <p class="cv-form__hint" id="cv-skills-hint">
+                                    Separate each skill with a comma
+                                </p>
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-full-width cv-form__submit"
+                            id="cv-submit-btn"
+                        >
+                            Generate CV
+                        </button>
+                    </form>
+
+                    <!-- CV Preview -->
+                    <div
+                        id="cv-preview"
+                        class="cv-preview-wrapper"
+                        aria-label="CV Preview"
+                        aria-live="polite"
+                    ></div>
                 </div>
             </section>
         </main>
