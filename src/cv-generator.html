@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CV Generator — Fill in your details and instantly preview a clean, professional CV." />
+    <meta name="keywords" content="cv, resume, generator, curriculum vitae, professional" />
+    <meta name="author" content="InviteTest Team" />
+
+    <title>CV Generator</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico" />
+
+    <!-- Stylesheets -->
+    <link rel="preload" href="css/style.css" as="style" />
+    <link rel="preload" href="css/components/cv-generator.css" as="style" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components/cv-generator.css" />
+  </head>
+  <body>
+    <!-- Skip navigation for accessibility -->
+    <a class="sr-only" href="#cv-form">Skip to form</a>
+
+    <div id="app">
+      <!-- Header -->
+      <header class="header" role="banner">
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+          <div class="nav-container">
+            <div class="nav-brand">
+              <a href="index.html" class="logo" aria-label="InviteTest home">InviteTest</a>
+            </div>
+            <ul class="nav-menu" role="menubar">
+              <li role="none">
+                <a href="index.html" class="nav-link" role="menuitem">Home</a>
+              </li>
+              <li role="none">
+                <a href="cv-generator.html" class="nav-link" role="menuitem" aria-current="page">CV Generator</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Main -->
+      <main role="main" id="main">
+        <div class="cv-page">
+          <div class="cv-page__inner">
+
+            <!-- Page heading -->
+            <h1 class="cv-page__title">CV Generator</h1>
+            <p class="cv-page__subtitle">
+              Fill in your details and click <strong>Generate CV</strong> to instantly preview your professional curriculum vitae.
+            </p>
+
+            <!-- Form card -->
+            <div class="cv-card">
+              <form
+                id="cv-form"
+                novalidate
+                aria-label="CV information form"
+              >
+
+                <!-- Personal info section -->
+                <fieldset style="border:none; padding:0; margin:0 0 var(--space-6) 0;">
+                  <legend class="cv-card__section-label">Personal Information</legend>
+
+                  <div class="cv-form__grid">
+
+                    <!-- Full Name -->
+                    <div class="cv-form-group cv-form__grid--full">
+                      <label class="cv-label" for="cv-full-name">
+                        Full Name
+                        <span class="cv-label__required" aria-label="required">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="cv-full-name"
+                        name="fullName"
+                        class="cv-input"
+                        placeholder="e.g. Jane Doe"
+                        required
+                        autocomplete="name"
+                        aria-required="true"
+                        aria-describedby="cv-full-name-error"
+                      />
+                      <span class="cv-field-error" id="cv-full-name-error" role="alert" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="cv-form-group">
+                      <label class="cv-label" for="cv-email">
+                        Email
+                        <span class="cv-label__required" aria-label="required">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        id="cv-email"
+                        name="email"
+                        class="cv-input"
+                        placeholder="jane@example.com"
+                        required
+                        autocomplete="email"
+                        aria-required="true"
+                        aria-describedby="cv-email-error"
+                      />
+                      <span class="cv-field-error" id="cv-email-error" role="alert" aria-live="polite"></span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="cv-form-group">
+                      <label class="cv-label" for="cv-phone">
+                        Phone
+                        <span class="cv-label__optional">optional</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="cv-phone"
+                        name="phone"
+                        class="cv-input"
+                        placeholder="+1 (555) 000-0000"
+                        autocomplete="tel"
+                        aria-describedby="cv-phone-error"
+                      />
+                      <span class="cv-field-error" id="cv-phone-error" role="alert" aria-live="polite"></span>
+                    </div>
+
+                  </div>
+                </fieldset>
+
+                <!-- Online presence section -->
+                <fieldset style="border:none; padding:0; margin:0 0 var(--space-6) 0;">
+                  <legend class="cv-card__section-label">Online Presence</legend>
+
+                  <div class="cv-form__grid">
+
+                    <!-- LinkedIn -->
+                    <div class="cv-form-group">
+                      <label class="cv-label" for="cv-linkedin">
+                        LinkedIn
+                        <span class="cv-label__optional">optional</span>
+                      </label>
+                      <input
+                        type="url"
+                        id="cv-linkedin"
+                        name="linkedin"
+                        class="cv-input"
+                        placeholder="https://linkedin.com/in/janedoe"
+                        autocomplete="url"
+                        aria-describedby="cv-linkedin-error"
+                      />
+                      <span class="cv-field-error" id="cv-linkedin-error" role="alert" aria-live="polite"></span>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div class="cv-form-group">
+                      <label class="cv-label" for="cv-github">
+                        GitHub
+                        <span class="cv-label__optional">optional</span>
+                      </label>
+                      <input
+                        type="url"
+                        id="cv-github"
+                        name="github"
+                        class="cv-input"
+                        placeholder="https://github.com/janedoe"
+                        autocomplete="url"
+                        aria-describedby="cv-github-error"
+                      />
+                      <span class="cv-field-error" id="cv-github-error" role="alert" aria-live="polite"></span>
+                    </div>
+
+                  </div>
+                </fieldset>
+
+                <!-- Skills section -->
+                <fieldset style="border:none; padding:0; margin:0 0 var(--space-2) 0;">
+                  <legend class="cv-card__section-label">Skills</legend>
+
+                  <div class="cv-form-group">
+                    <label class="cv-label" for="cv-skills">
+                      Skills
+                      <span class="cv-label__optional">optional</span>
+                    </label>
+                    <textarea
+                      id="cv-skills"
+                      name="skills"
+                      class="cv-input"
+                      placeholder="e.g. JavaScript, React, Node.js, CSS, Git"
+                      rows="3"
+                      aria-describedby="cv-skills-hint cv-skills-error"
+                    ></textarea>
+                    <span class="cv-field-hint" id="cv-skills-hint">Separate each skill with a comma.</span>
+                    <span class="cv-field-error" id="cv-skills-error" role="alert" aria-live="polite"></span>
+                  </div>
+                </fieldset>
+
+                <!-- Submit -->
+                <div class="cv-form__actions">
+                  <button type="submit" class="cv-btn-generate" id="cv-generate-btn">
+                    <span class="cv-btn-generate__icon" aria-hidden="true">📄</span>
+                    Generate CV
+                  </button>
+                </div>
+
+              </form>
+            </div>
+
+            <!-- Preview area (hidden until form is submitted) -->
+            <section
+              id="cv-preview-container"
+              class="cv-preview-wrapper"
+              hidden
+              aria-label="CV preview"
+              aria-live="polite"
+              tabindex="-1"
+            >
+              <!-- Rendered dynamically by cv-generator.js -->
+            </section>
+
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer" role="contentinfo">
+        <div class="container">
+          <div class="footer-bottom">
+            <p class="copyright">&copy; 2024 InviteTest. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/modules/cv-generator.js"></script>
+  </body>
+</html>
