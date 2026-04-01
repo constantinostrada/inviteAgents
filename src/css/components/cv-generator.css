@@ -1,0 +1,420 @@
+/* ===================================
+   CV GENERATOR — PAGE & FORM
+   =================================== */
+
+.cv-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary-50) 0%, var(--white) 100%);
+  padding: var(--space-12) var(--space-4) var(--space-16);
+}
+
+.cv-page__inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* Page heading */
+.cv-page__title {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: var(--space-2);
+  line-height: 1.2;
+}
+
+.cv-page__subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+
+/* ===================================
+   FORM CARD
+   =================================== */
+
+.cv-card {
+  background-color: var(--white);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-8);
+}
+
+.cv-card__section-label {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-600);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--primary-100, #dbeafe);
+}
+
+.cv-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-6);
+}
+
+.cv-form__grid--full {
+  grid-column: 1 / -1;
+}
+
+/* ===================================
+   FORM CONTROLS
+   =================================== */
+
+.cv-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.cv-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.cv-label__required {
+  color: var(--error-500);
+  line-height: 1;
+}
+
+.cv-label__optional {
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-normal);
+  color: var(--gray-400);
+  margin-left: auto;
+}
+
+.cv-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  background-color: var(--white);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  line-height: 1.5;
+}
+
+.cv-input::placeholder {
+  color: var(--gray-400);
+}
+
+.cv-input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.cv-input--error {
+  border-color: var(--error-500);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.cv-input--error:focus {
+  border-color: var(--error-500);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+textarea.cv-input {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.cv-field-error {
+  font-size: var(--font-size-sm);
+  color: var(--error-500);
+  min-height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.cv-field-hint {
+  font-size: var(--font-size-sm);
+  color: var(--gray-400);
+}
+
+/* ===================================
+   SUBMIT BUTTON
+   =================================== */
+
+.cv-form__actions {
+  margin-top: var(--space-8);
+}
+
+.cv-btn-generate {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+  color: var(--white);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    filter var(--transition-fast);
+  min-height: 3rem;
+}
+
+.cv-btn-generate:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+  filter: brightness(1.05);
+}
+
+.cv-btn-generate:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-md);
+}
+
+.cv-btn-generate:focus-visible {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 3px;
+}
+
+.cv-btn-generate__icon {
+  font-size: 1.1em;
+}
+
+/* ===================================
+   CV PREVIEW
+   =================================== */
+
+.cv-preview-wrapper {
+  margin-top: var(--space-10);
+}
+
+.cv-preview-wrapper[hidden] {
+  display: none;
+}
+
+.cv-preview-wrapper__heading {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-6);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.cv-preview {
+  background-color: var(--white);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  border: 1px solid var(--gray-100);
+}
+
+/* Header band */
+.cv-preview__header {
+  background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+  padding: var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--white);
+}
+
+.cv-preview__avatar {
+  flex-shrink: 0;
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
+  color: var(--white);
+  backdrop-filter: blur(4px);
+}
+
+.cv-preview__identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-preview__name {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  margin-bottom: var(--space-3);
+  word-break: break-word;
+}
+
+.cv-preview__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.cv-preview__contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-fast);
+  word-break: break-all;
+}
+
+.cv-preview__contact-item:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.cv-preview__contact-icon {
+  font-style: normal;
+  flex-shrink: 0;
+}
+
+/* Preview body */
+.cv-preview__section {
+  padding: var(--space-6) var(--space-8);
+}
+
+.cv-preview__section + .cv-preview__section {
+  border-top: 1px solid var(--gray-100);
+}
+
+.cv-preview__section-title {
+  font-size: var(--font-size-xs, 0.75rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary-600);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--primary-100, #dbeafe);
+}
+
+.cv-preview__skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.cv-preview__skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--primary-50);
+  color: var(--primary-700);
+  border: 1px solid var(--primary-100, #dbeafe);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-fast);
+}
+
+.cv-preview__skill-tag:hover {
+  background-color: var(--primary-100);
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+
+@media (max-width: 640px) {
+  .cv-page {
+    padding: var(--space-8) var(--space-4) var(--space-12);
+  }
+
+  .cv-page__title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .cv-card {
+    padding: var(--space-6);
+  }
+
+  .cv-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-preview__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  .cv-preview__name {
+    font-size: var(--font-size-2xl);
+  }
+
+  .cv-preview__section {
+    padding: var(--space-5) var(--space-6);
+  }
+}
+
+/* ===================================
+   DARK MODE
+   =================================== */
+
+@media (prefers-color-scheme: dark) {
+  .cv-page {
+    background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-900) 100%);
+  }
+
+  .cv-card {
+    background-color: var(--gray-800);
+    border: 1px solid var(--gray-700);
+  }
+
+  .cv-input {
+    background-color: var(--gray-800);
+    border-color: var(--gray-600);
+    color: var(--gray-100);
+  }
+
+  .cv-input::placeholder {
+    color: var(--gray-500);
+  }
+
+  .cv-preview {
+    background-color: var(--gray-800);
+    border-color: var(--gray-700);
+  }
+
+  .cv-preview__section + .cv-preview__section {
+    border-top-color: var(--gray-700);
+  }
+
+  .cv-preview__skill-tag {
+    background-color: rgba(59, 130, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: var(--primary-100, #dbeafe);
+  }
+
+  .cv-label {
+    color: var(--gray-100);
+  }
+}
